@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: green-habit-api
+  labels:
+    app: green-habit-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: green-habit-api
+  template:
+    metadata:
+      labels:
+        app: green-habit-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/abhay924/green-habit-api:2.0.0
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: green-habit-secrets
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: green-habit-api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: green-habit-api
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

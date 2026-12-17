@@ -1,0 +1,31 @@
+{
+  "name": "green-habit-ecosystem",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Green Habit \u2013 National Sustainability Ecosystem (One Nation. One Green Ecosystem. Measurable Environmental Impact.)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@green-habit/api",
+    "dev:worker": "npm run worker --workspace=@green-habit/api",
+    "dev:web": "npm run dev --workspace=@green-habit/web",
+    "dev:admin": "npm run dev --workspace=@green-habit/admin",
+    "dev:mobile": "npm run start --workspace=@green-habit/mobile",
+    "build": "npm run build --workspace=@green-habit/shared-types && npm run build --workspace=@green-habit/api && npm run build --workspace=@green-habit/web && npm run build --workspace=@green-habit/admin",
+    "typecheck": "npm run typecheck --workspace=@green-habit/shared-types && npm run typecheck --workspace=@green-habit/api && npm run typecheck --workspace=@green-habit/web && npm run typecheck --workspace=@green-habit/admin",
+    "test": "npm run test --workspace=@green-habit/api",
+    "lint": "eslint \"apps/*/src/**/*.{ts,tsx}\" \"packages/*/src/**/*.ts\"",
+    "format": "prettier --write \"apps/*/src/**/*.{ts,tsx}\" \"packages/*/src/**/*.ts\""
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.11.0",
+    "@typescript-eslint/parser": "^8.11.0",
+    "eslint": "^9.13.0",
+    "prettier": "^3.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
